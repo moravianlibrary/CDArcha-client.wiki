@@ -1,45 +1,13 @@
-=CDARCHA - KLIENT=
+Projekt CDArcha - archivácia médií (CD, DVD, diskety) v prostredí knižníc. Skladá sa z:
+* Klientskej aplikácie - aplikácia podobná skenovaciemu klientovi obálok kníh, umožňujúca vyhľadávanie záznamov cez Z39.50, kopírovanie obsahu dátového disku (zámerne nepodporuje audio CD) do ISO súboru, zasielanie na server a skenovanie obálok a bookletov.
 
-Je desktopová aplikace pro účely archivace médií v prostředí knihoven. Poskytuje klienta pro podporu API cdarcha – server. Dektopovou aplikaci je možné provozovat i offline, kdy média k archivaci jsou ukládána na PC lokálně.
-Aplikace vyžaduje připojení k Z39.50 serveru knihoven pro účely vyhledání bibliografických záznamů.
-
-Práce s aplikací se skládá z těchto kroků:
-* Vyhledání bibliografického záznamu titulu k archivaci. Vyhledávání podle identifikátorů ISBN, ISSN, ISMN, ČNB a OCLC.
-* Načtení média k archivaci.
-* Kontrola existence stejného archivovaného média na serveru.
-* Archivace média.
-* Kontrola správnosti přenosu, případně opakování přenosu.
-
-==Nastavení==
-
-[[https://github.com/moravianlibrary/CDArcha-client/blob/master/wiki/Cdarcha_01_settings.png]]
+Spolupracuje s:
+* Serverovou časťou CDArcha
+** API - využíva práve klientská aplikácia pre zasielanie obrazu média a skenov
+** [https://195.113.155.152/cdarcha/ Webového rozhrania] - pre správu užívateľských účtov a výpis obsahu archívov
 
 
-==Kontrola aktuálnosti aplikace==
+===Dokumentácia===
 
-[[https://github.com/moravianlibrary/CDArcha-client/blob/master/wiki/Cdarcha_02_home.png]]
-
-
-==Vyhledání záznamu==
-
-[[https://github.com/moravianlibrary/CDArcha-client/blob/master/wiki/Cdarcha_03_search.png]]
-
-
-==Zadání dat bibliografického záznamu==
-
-[[https://github.com/moravianlibrary/CDArcha-client/blob/master/wiki/Cdarcha_04_metadata.png]]
-
-
-==Načtení média==
-
-[[https://github.com/moravianlibrary/CDArcha-client/blob/master/wiki/Cdarcha_05_media.png]]
-
-
-==Upload média==
-
-[[https://github.com/moravianlibrary/CDArcha-client/blob/master/wiki/Cdarcha_06_upload.png]]
-
-
-==Kontrola správnosti přenosu - dokončení==
-
-[[https://github.com/moravianlibrary/CDArcha-client/blob/master/wiki/Cdarcha_07_done.png]]
+* [[CDArcha_vyvoj_klienta|Vývoj webového rozhrania]]
+* [[CDArcha_klient|Archivačný klient CDArcha - klientská časť]]
