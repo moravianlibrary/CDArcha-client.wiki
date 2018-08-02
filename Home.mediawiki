@@ -9,5 +9,5 @@ Spolupracuje s:
 
 ===Dokumentácia===
 
-* [[CDArcha_vyvoj_klienta|Vývoj webového rozhrania]]
+* [[CDArcha_vyvoj_klienta|Vývoj klientského rozhrania]]
 * [[CDArcha_klient|Archivačný klient CDArcha - klientská časť]]
