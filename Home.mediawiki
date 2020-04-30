@@ -1,48 +1,117 @@
-Je desktopová aplikace pro účely archivace médií v prostředí knihoven. Poskytuje klienta pro podporu API cdarcha – server. Dektopovou aplikaci je možné provozovat i offline, kdy média k archivaci jsou ukládána na PC lokálně.
-Aplikace vyžaduje připojení k Z39.50 serveru knihoven pro účely vyhledání bibliografických záznamů.
+=CDArcha-client=
 
-Práce s aplikací se skládá z těchto kroků:
-* Vyhledání bibliografického záznamu titulu k archivaci. Vyhledávání podle identifikátorů ISBN, ISSN, ISMN, ČNB a OCLC.
-* Načtení média k archivaci.
-* Kontrola existence stejného archivovaného média na serveru.
-* Archivace média.
-* Kontrola správnosti přenosu, případně opakování přenosu.
+Je desktopová aplikace pro účely archivace datových médií CD, DVD, USB disků a disket v prostředí knihoven.
+
+Tuto desktopovou aplikaci je možné provozovat:
+* '''V režimu online''' - kdy archivováná média jsou zasíláná na serverovou část CDarcha server.
+* '''V režimu offline''' - kdy archivováná média jsou ukládáná ve formě ISO souborů lokálně na PC.
+
+Je možná archivace medií:
+* Optických datových médií CD/DVD - archivační klient vytvoří obraz (jeden .iso soubor) celého média se zachovaním originálního systému souborů (i kombinací ISO 9660 + Joliet + UDF).
+* Pružných médií a USB disků - archivační klient vytvoří jede .iso soubor, který bude obsahovat soubory originálního média. Nevytváří se obraz. Pokud je archivován např. 8GB flash disk a obsahuje 10MB dat, bude výsledný .iso soubor velikosti 10MB.
+* Není možná archivace zvukových a video CD/DVD.
+
+Společne s .iso archivem je archivován i MARC metadatový záznam daného titulu (platí pro online režim). Pracovní postup zkráceně:
+* Vyhledání titulu pomocí Z39.50, nebo X-Server, kterého médium se bude archivovat.
+* Načtení média. Součastí procesu načítání je i kontrola už v minulost proběhlé archivace stejného média.
+* Archivace - vytváření .iso archivu.
+* Přenos na server. Součástí přenosu je i následná kontrola na serveru a klientovi pomocí kontrolního součtu a porovnání.
+* Skenování - vytvoření reprezentatívní foto média, obalu a bookletů.
+
+
+=Instalace=
+
+Instalátor uživatelské verze:
+
+https://cdarcha.mzk.cz/cdarcha_klient/CDArcha_klient_setupNoAdmin.exe
+
+Instalátor administrátorské verze (pro uživatele s právy administrátora na instalovaný PC):
+
+https://cdarcha.mzk.cz/cdarcha_klient/CDArcha_klient_setup.exe
+
+
+=Popis práce s aplikací=
+
+Po spuštění aplikace probíhá kontrola aktuálnosti verze. V případě, že je nalezena novější verze, bude přístupné tlačítko pro stažení a instalaci nové verze. V případě, že připojení k internetu není k dispozicim bude umožněna archivace v offline režimu.
+
+Režim online:
+
+[[https://github.com/moravianlibrary/CDArcha-client/blob/master/wiki/Cdarcha_01_home_online.png]]
+
+Režim offline:
+
+[[https://github.com/moravianlibrary/CDArcha-client/blob/master/wiki/Cdarcha_01_home_offline.png]]
+
 
 ==Nastavení==
+
+K používání online režimu aplikace je nutné mít přístupové údaje, které žádejte u správce.
+
+Hlavní menu -> Nastavení -> Přihlašovací údaje.
+
+Nastavení přístupu k Z39.50 / X-Server pro vyhledávání metadatových záznamů.
+
+Hlavní menu -> Nastavení -> Další nastavení.
 
 [[https://github.com/moravianlibrary/CDArcha-client/blob/master/wiki/Cdarcha_01_settings.png]]
 
 
-==Kontrola aktuálnosti aplikace==
+==Vyhledání metadatového záznamu v katalogu==
 
-[[https://github.com/moravianlibrary/CDArcha-client/blob/master/wiki/Cdarcha_02_home.png]]
-
-
-==Vyhledání záznamu==
+Dialogové okno nabízí možnost vyhledání pomocí čárového kódu, ISBN (platí i pro ISSN), ISMN, EAN, ČNB, OCLC. Pro účel vyhledávání je nutné zadat číslo indexu v nastavení (platí pro čárový kód, ISMN, ČNB a OCLC).
 
 [[https://github.com/moravianlibrary/CDArcha-client/blob/master/wiki/Cdarcha_03_search.png]]
 
-
-==Zadání dat bibliografického záznamu==
+Po úspěšném vyhledání záznamu bude záznam načten do polí na levé straně (neplatí v případě offline režimu).
 
 [[https://github.com/moravianlibrary/CDArcha-client/blob/master/wiki/Cdarcha_04_metadata.png]]
 
 
 ==Načtení média==
 
+Pozůstává z vícerých kroků:
+
 [[https://github.com/moravianlibrary/CDArcha-client/blob/master/wiki/Cdarcha_05_media.png]]
+
+===Krok 1: Struktura archivu===
+
+* Pokud archivujete první médium bude seznam prázdný. V tomto případě není nutné se první částí - krokem 1 zabývat.
+* Pokud už archiv obsahuje médium a chceme archivovat druhé médium v pořadí vybereme první položku výpisu začínající slovem "Archiv: " a pokračujícím identifikátorem a datem vytvoření archivu (datem archivace prvního média).
+* Pokud už archiv médium obsahuje a chceme médium přepsat / opakovaně archivovat, vybereme ze seznamu médium o které se jedná. Na obrázku je vyznačené médium č.2.
+
+Tlačítka na pravé straně seznamu:
+
+* Obnovit seznam - refresh dat seznamu.
+* Zobrazit obsah - otevře okno prohlížeče s webem cdarcha.mzm.cz s detailem na daný archiv, nebo médium.
+* Uzavřít archiv - archiv bude označen jako dokončený a v nejbližším běhu na straně serveru bude spuštěn script generující SIP balík.
+* Skenovat obálku vybraného média (nebo archivu) - bude zobrazen nástroj skenování obalu a bookletu s možností zaslat na server. Vhodné např. pro dodatečné odskenování, protože možnost skenování bude uživatel mít stránce po uspěšné archivaci. Pokud je v seznamu vyznačený záznam média skenujeme médium. Pokud je vyznačený záznam archivu skenujeme reprezentativní obálku a booklet celého archivu (není nutné, pokud archiv takové nemá, není nutné skenovat médium i archiv, postačí skenovat pouze jednotlivá média).
+
+
+===Krok 2: načtení média===
+
+* Vabereme správnou mechaniku a stlačíme tlačítko "Načíst"
+* Zobrazí info s názvem, číslem a velikostí svazku a po pravé straně se zobrazí informace, jestli podobné médium bylo už někdy archivováno. Pokud nebylo, zobrazí se informace v zeleném rámečku.
+* Na obrázku je znázorněn případ, kdy bolo nalezené už archivané médium a informace je znázorněna žlutou barvou.
+
+===Krok 3: identifikace média===
+
+* Zadáme označení disku. Buďto číselné, nebo jakýkoliv jiný textový řetězec.
+* Stlačíme tlačítko pro spuštění archivace.
 
 
 ==Upload média==
 
 [[https://github.com/moravianlibrary/CDArcha-client/blob/master/wiki/Cdarcha_06_upload.png]]
 
+* Krok 1 - Příprava. Proběhne sběr dat z lokálního PC, jako už dřívě získaný metadatový MARC zaznam, převod na MODS v3.6 (Revision 1.118 20180131), získání info o lokálním PC (technická metadata), chystání HTTP requestu apod.
+* Krok 2 - Stahování. Proběhne vytváření ISO archivu a ukládání do dočasného adresáře na lokálny PC.
+* Krok 3 - Kontrola. Výpočet kontrolního součtu (md5 hash).
+* Krok 4 - Zasílání. Kopírování nachystaných dat na server.
+* Krok 5 - Kontrola. Výpočet kontrolního součtu na straně servera a porovnání. Tento krok běží max. 60s a poté expiruje (je znázorněno odečtem).
 
-==Kontrola správnosti přenosu - dokončení==
-
-[[https://github.com/moravianlibrary/CDArcha-client/blob/master/wiki/Cdarcha_07_done.png]]
+Po úspěšném odeslání bude nabídnuta možnost skenování obálky a bookletů média.
 
 
-===Odkazy===
+==Odkazy==
 
 * [[CDArcha_vyvoj_klienta|Vývoj klientského rozhrania]]
