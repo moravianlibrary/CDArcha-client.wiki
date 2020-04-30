@@ -46,4 +46,3 @@ Práce s aplikací se skládá z těchto kroků:
 ===Odkazy===
 
 * [[CDArcha_vyvoj_klienta|Vývoj klientského rozhrania]]
-* [[CDArcha_klient|Archivačný klient CDArcha - klientská časť]]
